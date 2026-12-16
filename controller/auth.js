@@ -19,7 +19,16 @@ const login = async (req, res) => {
     const token = jwt.sign({ id: result[0].id }, "your_secret_key", {
       expiresIn: "1h",
     });
-    res.json({ message: "Login successful", id: result[0].id, token });
+
+    const decoded = jwt.decode(token);
+    const waktuExpired = (decoded.exp - decoded.iat) / 3600;
+
+    res.json({
+      message: "Login successful",
+      id: result[0].id,
+      token,
+      session: `${waktuExpired} jam`,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal server error" });
