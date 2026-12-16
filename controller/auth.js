@@ -1,4 +1,4 @@
-const userModel = require("../model/userModel");
+const userModel = require("../models/user_model");
 const jwt = require("jsonwebtoken");
 
 const login = async (req, res) => {
