@@ -7,4 +7,14 @@ const pool = mysql.createPool({
   database: "testing_db",
 });
 
+pool
+  .getConnection()
+  .then((connection) => {
+    console.log("Database connected successfully");
+    connection.release();
+  })
+  .catch((error) => {
+    console.error("Error connecting to the database:", error);
+  });
+
 module.exports = pool;
