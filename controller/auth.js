@@ -3,24 +3,25 @@ const jwt = require("jsonwebtoken");
 
 const login = async (req, res) => {
   try {
-    const { id } = req.body;
+    const { email, password } = req.body || {};
 
-    const result = await userModel.getUserById(id);
-    if (result.length === 0) {
-      res.status(404).json({ message: "User not found" });
-      return;
+    if (!email || !password) {
+      return res
+        .status(400)
+        .json({ message: "Email dan password wajib diisi" });
     }
 
-    // Generate JWT token
+    const result = await userModel.getUserByEmail(email);
+    if (result.length === 0 || result[0].pass !== password) {
+      return res.status(401).json({ message: "Email atau password salah" });
+    }
+
     const token = jwt.sign({ id: result[0].id }, "your_secret_key", {
       expiresIn: "1h",
     });
-    res.json({
-      message: "Login successful",
-      id: result[0].id,
-      token: token,
-    });
+    res.json({ message: "Login successful", id: result[0].id, token });
   } catch (error) {
+    console.error(error);
     res.status(500).json({ message: "Internal server error" });
   }
 };

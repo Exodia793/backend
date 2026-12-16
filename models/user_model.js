@@ -16,7 +16,15 @@ const getUserById = async (id) => {
   }
 };
 
+const getUserByEmail = async (email) => {
+  const [result] = await pool.query("SELECT * FROM account WHERE email = ?", [
+    email,
+  ]);
+  return result;
+};
+
 module.exports = {
   getAllUsers,
   getUserById,
+  getUserByEmail,
 };
